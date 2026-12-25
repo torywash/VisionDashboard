@@ -22,11 +22,11 @@ Keep boards, card arrangements, photos, goals, completed steps, personal notes, 
 
 ## The 2027 progress heat map
 
-Give the heat map a prominent spot on the board and include it in Review. Use GitHub's contribution calendar as the reference for the layout. Show every date from January 1 through December 31, 2027, including dates with zero completions. On desktop, show the full year in a single grid. On iPhone, keep the full year available and let the user scroll through it in month-sized sections.
+Give the heat map a prominent spot on the board and include it in Review. Use GitHub's contribution calendar as the reference for the layout. Show every date from January 1 through December 31, 2027, including dates with zero completions. On desktop, show the full year in a single grid. On iPhone, show one month at a time and let the user reach every month with the month controls shown in the current mockup.
 
 Proposed rules for the first version:
 
-- **Count completed work.** Each completed step or explicitly completed goal adds one event on its completion date. If the final step automatically closes a goal, record one event for that action and show the goal status in the day's details.
+- **Count completed work.** Each completed step, explicitly completed goal, recurring check-in, or completed savings transfer adds one event on its activity date. If the final step automatically closes a goal, record one event for that action and show the goal status in the day's details.
 - **Shade by activity.** Start with a simple legend of 0, 1, 2, 3, and 4+ completions. Use a distinct treatment for future dates.
 - **Show the work behind each square.** Hover, focus, or tap to see the date, exact count, and the names of the steps and goals completed that day. Let the user filter the calendar to a single goal.
 - **Keep dates stable across devices.** Use one calendar time zone for the board, defaulting to the user's time zone when the board is created. An undone completion should disappear, and syncing the same completion from two devices should count it once.
