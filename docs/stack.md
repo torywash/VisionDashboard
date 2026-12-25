@@ -1,12 +1,12 @@
 # Vision Dashboard stack notes
 
-This is the first-release architecture for the [2027 product brief](../documents/vision-dashboard-product-brief.md). C# is the backend decision. The frontend and database choices below are the recommended starting stack. The [development flow](../documents/development-flow.md) maps the current mockups to build milestones.
+This is the first-release architecture for the [2027 product brief](../documents/vision-dashboard-product-brief.md). C# is the backend decision, and React with Vite is the frontend decision. Supabase Postgres is the recommended database. The [development flow](../documents/development-flow.md) maps the current mockups to build milestones.
 
 ## Proposed stack
 
 | Layer | First choice | Role |
 | --- | --- | --- |
-| Shared app | Vue 3, TypeScript, Vite | Vue renders the board and its responsive screens. Vite runs the development server and builds the frontend. Use React with Vite if the chosen React Bits component is essential and lacks a suitable Vue version. [Vue Quick Start](https://vuejs.org/guide/quick-start.html) · [Vue Bits](https://vue-bits.dev/get-started/introduction) |
+| Shared app | React, TypeScript, Vite | React renders the board and its responsive screens. Vite runs the development server and builds the shared frontend for Windows, iPhone, and the public demo. |
 | Backend | C# and ASP.NET Core on .NET 10 | A shared HTTPS API handles authorization, validation, board layout saves, goal updates, activity calculations, and notes. [ASP.NET Core Minimal API tutorial](https://learn.microsoft.com/en-us/aspnet/core/tutorials/min-web-api?view=aspnetcore-10.0) |
 | Desktop | Electron and Electron Forge | Package the app for Windows first. Bundle the interface locally so it opens from the Start menu or a shortcut in its own window. Keep Electron's context isolation and process sandbox enabled. [Electron packaging](https://www.electronjs.org/docs/latest/tutorial/tutorial-packaging) · [Electron security](https://www.electronjs.org/docs/latest/tutorial/security) |
 | iPhone | Progressive web app over HTTPS | Use the same interface with an iPhone layout, a Home Screen icon, and a service worker for offline loading and push notifications. |
@@ -55,6 +55,6 @@ The first iPhone release will be an installable Home Screen web app. After openi
 - Store the reminder's local time and named time zone for weekly scheduling so it follows daylight-saving changes. Give each scheduled occurrence a stable identifier so repeated scheduler runs can recognize deliveries already attempted or sent.
 - Start with generic lock-screen text such as “You have a goal reminder.” Show the goal name and details inside the signed-in app.
 
-## Before scaffolding
+## Open implementation decisions
 
-Review the React Bits component when it arrives. Vue 3 is the default if the component is optional or has a suitable Vue equivalent. Choose the .NET host and HTTPS frontend host before testing sign-in and Web Push across real devices.
+Review the React Bits component when it arrives and decide where it fits in the interface. Choose the .NET host and HTTPS frontend host before testing sign-in and Web Push across real devices.

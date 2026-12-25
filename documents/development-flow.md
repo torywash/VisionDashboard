@@ -9,7 +9,7 @@ Use the monochrome Vision Board as the visual reference. The product brief sets 
 | Photo-led board with savings and workout cards alongside the photo, followed by a full-year activity grid. | Stack the same cards, show one month of activity at a time, and put Board, This Month, and Review in the bottom navigation. |
 | [Desktop WIP PNG](mockups/vision-board-wip-desktop.png) | [iPhone WIP PNG](mockups/vision-board-wip-iphone.png) |
 
-Use the approved charcoal palette, white accents, and grayscale activity cells. Start with the same three sample goals on both screens. The [interactive wireframes](vision-dashboard-lofi-v2.html) show the logging form and calendar interactions that sit behind the PNGs.
+Use React, TypeScript, and Vite for the shared board. Start with the approved charcoal palette, white accents, grayscale activity cells, and the same three sample goals on both screens. The [interactive wireframes](vision-dashboard-lofi-v2.html) show the logging form and calendar interactions that sit behind the PNGs.
 
 **Ready when** the board is readable in a desktop window and on an iPhone-sized screen, and the calendar can show what happened on a selected day.
 
