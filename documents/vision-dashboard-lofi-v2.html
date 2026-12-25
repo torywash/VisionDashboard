@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vision Dashboard · Lo-fi v2</title>
+  <style>body { max-width: 1024px; margin: 16px auto; padding: 0 12px; background: white; }</style>
+</head>
+<body>
+<div id="vision-wireframes">
+  <section aria-label="Desktop wireframe">
+    <h2>Desktop</h2>
+    <div class="frame">
+      <header class="bar"><strong>2027 Vision Board</strong><button type="button" data-add>+ Add card</button></header>
+      <div class="inside">
+        <h3>Yearly activity</h3>
+        <div class="months" aria-hidden="true"></div>
+        <div class="year" aria-label="2027 activity overview"></div>
+        <small>Completions <span class="key" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> 0 to 4+</small>
+        <div class="selection" data-selection aria-live="polite"></div>
+        <div class="tiles">
+          <article class="box">
+            <small>Money</small><h3>Save $5,000</h3>
+            <div class="money"><div class="ring" data-ring aria-hidden="true"><span data-pct></span></div><strong data-balance></strong></div>
+            <button type="button" data-log>Log contribution</button>
+          </article>
+          <article class="box">
+            <small>Body</small><h3>Strength training</h3>
+            <p data-workouts></p><button type="button" data-workout>Log workout</button>
+          </article>
+          <article class="box">
+            <div class="photo" role="img" aria-label="Mountain trail photo placeholder"><span>Trail photo</span></div>
+            <small>Lifestyle</small><h3>Hike a national park</h3>
+            <p data-step-text></p><button type="button" data-step>Complete step</button>
+          </article>
+        </div>
+        <div class="extra" data-cards></div>
+      </div>
+    </div>
+  </section>
+  <div class="lower">
+    <section aria-label="iPhone wireframe">
+      <h2>iPhone</h2>
+      <div class="frame phone">
+        <header class="bar"><strong>2027 Board</strong><button type="button" data-add>+ Add card</button></header>
+        <div class="inside">
+          <h3>Yearly activity</h3>
+          <div class="month-nav">
+            <button type="button" data-prev aria-label="Previous month">‹</button><strong data-month></strong><button type="button" data-next aria-label="Next month">›</button>
+          </div>
+          <div class="month-grid" aria-label="Days of selected month"></div>
+          <div class="selection" data-selection aria-live="polite"></div>
+          <article class="box">
+            <h3>Save $5,000</h3>
+            <div class="money"><div class="ring" data-ring aria-hidden="true"><span data-pct></span></div><strong data-balance></strong></div>
+            <button type="button" data-log>Log contribution</button>
+          </article>
+          <div class="extra" data-cards></div>
+        </div>
+      </div>
+    </section>
+    <section aria-label="Logging wireframe">
+      <h2>Log contribution</h2>
+      <form id="vision-log" class="frame form">
+        <h3>Save $5,000</h3>
+        <label>Amount ($)<input name="amount" type="number" min="0.01" max="1000000" step="0.01" value="200" required></label>
+        <label>Date<input name="date" type="date" min="2027-01-01" max="2027-12-31" value="2027-07-14" required></label>
+        <button type="submit">Save contribution</button>
+        <p class="receipt" role="status"></p>
+      </form>
+    </section>
+  </div>
+  <dialog aria-labelledby="vision-add-title">
+    <form class="form" method="dialog">
+      <h3 id="vision-add-title">Add text card</h3>
+      <label>Card text<input name="card" required maxlength="80"></label>
+      <div><button value="cancel" formnovalidate>Cancel</button> <button value="add">Add card</button></div>
+    </form>
+  </dialog>
+</div>
+<style>
+  #vision-wireframes { --ink:#181818; --paper:#fff; --line:#585858; --light:#d0d0d0; --soft:#eee; color:var(--ink); font:14px/1.4 system-ui,sans-serif; color-scheme:light; }
+  #vision-wireframes *, #vision-wireframes *::before { box-sizing:border-box; }
+  #vision-wireframes h2 { margin:0; padding:6px 0; color:light-dark(#171717,#eee); font-size:15px; color-scheme:light dark; }
+  #vision-wireframes h3 { margin:0 0 5px; font-size:15px; }
+  #vision-wireframes p { margin:4px 0 10px; }
+  #vision-wireframes .frame, #vision-wireframes dialog { background:var(--paper); border:1px solid var(--ink); }
+  #vision-wireframes .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding:9px 12px; border-bottom:1px solid var(--line); }
+  #vision-wireframes .inside, #vision-wireframes .form { padding:12px; }
+  #vision-wireframes button, #vision-wireframes input { color:inherit; font:inherit; border:1px solid var(--line); border-radius:0; background:var(--paper); }
+  #vision-wireframes button { min-height:32px; padding:4px 8px; }
+  #vision-wireframes button:disabled { color:#5c5c5c; border-color:var(--light); }
+  #vision-wireframes button:focus-visible, #vision-wireframes input:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  #vision-wireframes .months, #vision-wireframes .year { display:grid; grid-template-columns:repeat(53,minmax(0,1fr)); column-gap:2px; }
+  #vision-wireframes .months { font-size:11px; margin-bottom:3px; }
+  #vision-wireframes .year { grid-template-rows:repeat(7,auto); row-gap:2px; margin-bottom:6px; }
+  #vision-wireframes .year i { display:block; aspect-ratio:1; min-width:0; border:1px solid var(--light); }
+  #vision-wireframes .year i.selected { border:1px solid var(--ink); box-shadow:inset 0 0 0 1px var(--paper); }
+  #vision-wireframes .key { display:inline-flex; gap:2px; vertical-align:middle; }
+  #vision-wireframes .key i { display:block; width:9px; height:9px; border:1px solid var(--light); }
+  #vision-wireframes .key i:nth-child(2), #vision-wireframes [data-count="1"] { background:#ddd; }
+  #vision-wireframes .key i:nth-child(3), #vision-wireframes [data-count="2"] { background:#b5b5b5; }
+  #vision-wireframes .key i:nth-child(4), #vision-wireframes [data-count="3"] { background:#858585; }
+  #vision-wireframes .key i:nth-child(5), #vision-wireframes [data-count="4"] { background:#404040; color:white; }
+  #vision-wireframes .selection { border-top:1px solid var(--light); margin-top:8px; padding:7px 0 9px; }
+  #vision-wireframes .selection span { display:block; font-size:12px; }
+  #vision-wireframes .tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  #vision-wireframes .box { border:1px solid var(--line); padding:9px; }
+  #vision-wireframes .money { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0 9px; }
+  #vision-wireframes .ring { display:grid; place-items:center; width:44px; aspect-ratio:1; border-radius:50%; background:conic-gradient(var(--ink) var(--pct), var(--light) 0); font-size:11px; }
+  #vision-wireframes .ring span { display:grid; place-items:center; width:36px; aspect-ratio:1; border-radius:50%; background:var(--paper); }
+  #vision-wireframes .photo { display:grid; place-items:center; min-height:42px; border:1px solid var(--light); margin-bottom:5px; background:linear-gradient(to top right,transparent 49.5%,#aaa 50%,transparent 50.5%),linear-gradient(to bottom right,transparent 49.5%,#aaa 50%,transparent 50.5%); }
+  #vision-wireframes .photo span { padding:0 4px; background:var(--paper); }
+  #vision-wireframes .lower { display:grid; grid-template-columns:repeat(2,minmax(0,330px)); align-items:start; gap:16px; margin-top:15px; }
+  #vision-wireframes .month-nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; gap:4px; }
+  #vision-wireframes .month-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px; }
+  #vision-wireframes .month-grid button { padding:0; min-width:0; font-size:12px; border-color:var(--light); }
+  #vision-wireframes .month-grid button[aria-pressed="true"] { border-color:var(--ink); outline:1px solid var(--ink); outline-offset:-2px; }
+  #vision-wireframes .form { display:grid; gap:10px; }
+  #vision-wireframes .form label { display:grid; gap:3px; }
+  #vision-wireframes input { min-width:0; padding:6px; min-height:34px; }
+  #vision-wireframes .form .receipt { margin:0; }
+  #vision-wireframes .receipt:empty, #vision-wireframes .extra:empty { display:none; }
+  #vision-wireframes .extra:not(:empty) { margin-top:8px; }
+  #vision-wireframes dialog { padding:0; max-width:calc(100% - 20px); }
+  @media (max-width:600px) {
+    #vision-wireframes .lower, #vision-wireframes .tiles { grid-template-columns:minmax(0,1fr); }
+    #vision-wireframes .months span:nth-child(even) { visibility:hidden; }
+    #vision-wireframes .year { gap:1px; }
+    #vision-wireframes .phone { max-width:350px; }
+  }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('vision-wireframes');
+  const yearGrid = root.querySelector('.year');
+  const mobileGrid = root.querySelector('.month-grid');
+  const form = root.querySelector('#vision-log');
+  const dialog = root.querySelector('dialog');
+  const year = 2027;
+  const sampleDay = '2027-07-14';
+  const entries = new Map([[sampleDay, ['Logged strength workout']]]);
+  const dollars = new Intl.NumberFormat('en-US', { style:'currency', currency:'USD', maximumFractionDigits:2, minimumFractionDigits:0 });
+  const monthNames = Array.from({length:12}, (_, index) => new Date(year, index, 1).toLocaleDateString('en-US', {month:'short'}));
+  const weekOffset = new Date(year, 0, 1).getDay();
+  let selected = sampleDay;
+  let month = 6;
+  let cents = 380000;
+  let workouts = 2;
+  let stepDone = false;
+  const dateKey = (m, d) => '2027-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  for (let index = 0; index < 7; index++) {
+    entries.set(dateKey(index, 3), ['Logged strength workout']);
+    entries.set(dateKey(index, 8), ['Saved $100', 'Logged strength workout']);
+    if (index < 6) entries.set(dateKey(index, 18), ['Logged strength workout', 'Saved $100', 'Planned a route']);
+  }
+  const dateLabel = key => new Date(key + 'T12:00:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+  const activity = key => entries.get(key) || [];
+  const desktopCells = new Map();
+  let cursor = weekOffset;
+  monthNames.forEach((name, index) => {
+    const label = document.createElement('span');
+    label.textContent = name;
+    label.style.gridColumn = (Math.floor(cursor / 7) + 1) + ' / span 4';
+    root.querySelector('.months').append(label);
+    const days = new Date(year, index + 1, 0).getDate();
+    for (let day = 1; day <= days; day++, cursor++) {
+      const cell = document.createElement('i');
+      const key = dateKey(index, day);
+      cell.style.gridColumn = Math.floor(cursor / 7) + 1;
+      cell.style.gridRow = cursor % 7 + 1;
+      cell.setAttribute('aria-hidden', 'true');
+      desktopCells.set(key, cell);
+      yearGrid.append(cell);
+    }
+  });
+  function drawMonth() {
+    mobileGrid.replaceChildren();
+    root.querySelector('[data-month]').textContent = monthNames[month] + ' 2027';
+    root.querySelector('[data-prev]').disabled = month === 0;
+    root.querySelector('[data-next]').disabled = month === 11;
+    for (const day of ['S','M','T','W','T','F','S']) {
+      const label = document.createElement('small');
+      label.textContent = day;
+      label.style.textAlign = 'center';
+      mobileGrid.append(label);
+    }
+    const offset = new Date(year, month, 1).getDay();
+    for (let day = 1; day <= new Date(year, month + 1, 0).getDate(); day++) {
+      const key = dateKey(month, day);
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.textContent = day;
+      control.dataset.day = key;
+      if (day === 1) control.style.gridColumnStart = offset + 1;
+      control.addEventListener('click', () => { selected = key; refresh(); });
+      mobileGrid.append(control);
+    }
+  }
+  function refresh() {
+    desktopCells.forEach((cell, key) => {
+      cell.dataset.count = Math.min(activity(key).length, 4);
+      cell.classList.toggle('selected', key === selected);
+    });
+    mobileGrid.querySelectorAll('button').forEach(button => {
+      const key = button.dataset.day;
+      const count = activity(key).length;
+      button.dataset.count = Math.min(count, 4);
+      button.setAttribute('aria-pressed', key === selected);
+      button.setAttribute('aria-label', dateLabel(key) + ', ' + count + ' completed');
+    });
+    const items = activity(selected);
+    root.querySelectorAll('[data-selection]').forEach(panel => {
+      const heading = document.createElement('strong');
+      heading.textContent = dateLabel(selected) + ' · ' + items.length + ' completed';
+      const detail = document.createElement('span');
+      detail.textContent = items.join(' · ') || 'No activity logged';
+      panel.replaceChildren(heading, detail);
+    });
+    const percent = Math.round(cents / 5000);
+    root.querySelectorAll('[data-balance]').forEach(el => el.textContent = dollars.format(cents / 100) + ' / $5,000');
+    root.querySelectorAll('[data-pct]').forEach(el => el.textContent = percent + '%');
+    root.querySelectorAll('[data-ring]').forEach(el => el.style.setProperty('--pct', Math.min(percent, 100) + '%'));
+    root.querySelector('[data-workouts]').textContent = workouts + ' of 3 workouts this week';
+    root.querySelector('[data-step-text]').textContent = stepDone ? 'Completed: Choose a park' : 'Next: Choose a park';
+    root.querySelector('[data-step]').disabled = stepDone;
+  }
+  function log(key, message) {
+    entries.set(key, [...activity(key), message]);
+    selected = key;
+    const nextMonth = Number(key.slice(5,7)) - 1;
+    if (month !== nextMonth) { month = nextMonth; drawMonth(); }
+    refresh();
+  }
+  root.querySelector('[data-prev]').addEventListener('click', () => { month--; selected = dateKey(month, 1); drawMonth(); refresh(); });
+  root.querySelector('[data-next]').addEventListener('click', () => { month++; selected = dateKey(month, 1); drawMonth(); refresh(); });
+  root.querySelectorAll('[data-log]').forEach(button => button.addEventListener('click', () => {
+    form.elements.date.value = selected;
+    form.elements.amount.focus();
+  }));
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const addition = Math.round(form.elements.amount.valueAsNumber * 100);
+    cents += addition;
+    log(form.elements.date.value, 'Saved ' + dollars.format(addition / 100));
+    form.querySelector('.receipt').textContent = 'Saved · ' + dollars.format(cents / 100) + ' of $5,000';
+  });
+  root.querySelector('[data-workout]').addEventListener('click', () => { workouts++; log(sampleDay, 'Logged strength workout'); });
+  root.querySelector('[data-step]').addEventListener('click', () => { stepDone = true; log(sampleDay, 'Chose a national park'); });
+  root.querySelectorAll('[data-add]').forEach(button => button.addEventListener('click', () => dialog.showModal()));
+  dialog.addEventListener('close', () => {
+    const field = dialog.querySelector('input');
+    if (dialog.returnValue === 'add' && field.value.trim()) {
+      root.querySelectorAll('[data-cards]').forEach(container => {
+        const card = document.createElement('div');
+        card.className = 'box';
+        card.textContent = field.value.trim();
+        container.append(card);
+      });
+    }
+    field.value = '';
+    dialog.returnValue = '';
+  });
+  drawMonth();
+  refresh();
+})();
+</script>
+
+</body>
+</html>

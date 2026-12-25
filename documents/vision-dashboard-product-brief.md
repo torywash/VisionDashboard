@@ -8,15 +8,17 @@ Vision Dashboard is a personal vision board and yearly goal planner. Start with 
 
 | View | What you do there |
 | --- | --- |
-| **Vision Board** | Arrange photos, words, and goals. A card can stand on its own or open a linked goal, its steps, and its next action. |
+| **Vision Board** | Drag and rearrange photo, text, and goal cards to match your priorities. Your arrangement is saved. A card can stand on its own or open a linked goal, its steps, and its next action. |
 | **This Month** | Pick a handful of goals to focus on and give each one a concrete next step. |
 | **Review** | See what moved, what changed, and what to carry into the next month. Save the board at year-end so you can revisit it. |
+| **Completed Goals** | Revisit finished goals and see their completion dates. |
+| **Personal Notes** | Write and revisit private notes. A note can stand on its own or link to a goal. |
 
 The board is the home screen. On desktop, a small **This Month** panel keeps your next actions visible while you plan and arrange cards. On mobile, capture a photo, check your next action, or complete a step. Launch the personal app from an icon on desktop and iPhone.
 
 For example, a photo of a mountain trail might link to *Hike a national park this year*. The first step could be *Choose a park*, followed by *Set a trip budget*. Other photos can simply capture how you want the year to feel.
 
-Keep boards, photos, goals, completed steps, and reminder settings in a private cloud workspace that syncs between devices. Keep the latest board available to view offline.
+Keep boards, card arrangements, photos, goals, completed steps, personal notes, and reminder settings in a private cloud workspace that syncs between devices. Keep the latest board available to view offline.
 
 ## The 2027 progress heat map
 
