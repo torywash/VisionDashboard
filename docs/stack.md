@@ -1,19 +1,22 @@
 # Vision Dashboard stack notes
 
-This is the proposed first-release architecture for the [2027 product brief](../documents/vision-dashboard-product-brief.md). The stack gives us a starting point while the lo-fi prototype defines the main screens and interactions.
+This is the first-release architecture for the [2027 product brief](../documents/vision-dashboard-product-brief.md). C# is the backend decision. The frontend and database choices below are the recommended starting stack. The [development flow](../documents/development-flow.md) maps the current mockups to build milestones.
 
 ## Proposed stack
 
 | Layer | First choice | Role |
 | --- | --- | --- |
-| Shared app | React, TypeScript, Vite | Build the board, goal details, monthly planning and review, and heat map once. Share components and goal rules across the three entry points. |
+| Shared app | Vue 3, TypeScript, Vite | Vue renders the board and its responsive screens. Vite runs the development server and builds the frontend. Use React with Vite if the chosen React Bits component is essential and lacks a suitable Vue version. [Vue Quick Start](https://vuejs.org/guide/quick-start.html) · [Vue Bits](https://vue-bits.dev/get-started/introduction) |
+| Backend | C# and ASP.NET Core on .NET 10 | A shared HTTPS API handles authorization, validation, board layout saves, goal updates, activity calculations, and notes. [ASP.NET Core Minimal API tutorial](https://learn.microsoft.com/en-us/aspnet/core/tutorials/min-web-api?view=aspnetcore-10.0) |
 | Desktop | Electron and Electron Forge | Package the app for Windows first. Bundle the interface locally so it opens from the Start menu or a shortcut in its own window. Keep Electron's context isolation and process sandbox enabled. [Electron packaging](https://www.electronjs.org/docs/latest/tutorial/tutorial-packaging) · [Electron security](https://www.electronjs.org/docs/latest/tutorial/security) |
 | iPhone | Progressive web app over HTTPS | Use the same interface with an iPhone layout, a Home Screen icon, and a service worker for offline loading and push notifications. |
-| Cloud data | Supabase Auth, Postgres, and private Storage | Sign in to the same workspace on both devices. Use row-level policies for account-owned data and store uploaded photos in a private bucket. [Supabase row-level security](https://supabase.com/docs/guides/database/postgres/row-level-security) |
-| Reminders | Supabase Cron and a server-side Web Push sender | Check for due reminders on a recurring schedule. Try a Supabase Edge Function for the sender and verify the complete delivery flow on an iPhone before relying on it. [Supabase scheduled functions](https://supabase.com/docs/guides/functions/schedule-functions) |
-| Public demo | Separate static deployment from the shared React app | Ship a fictional 2027 board with local interactions and a reset button. The demo build needs no authentication, private API calls, or push permission. |
+| Cloud data | Supabase Postgres, Auth, and private Storage | The C# API connects to Postgres via EF Core and Npgsql. Supabase Auth supplies the sign-in identity, which the API verifies before checking resource ownership. Store uploaded photos in a private bucket. [Supabase database connections](https://supabase.com/docs/guides/database/connecting-to-postgres) · [Npgsql EF Core provider](https://www.npgsql.org/efcore/) |
+| Reminders | Server-side Web Push and a scheduled sender | Store reminder schedules in Postgres and have a worker call the Web Push service when reminders are due. Choose the worker host after checking the deployment options for the C# API. |
+| Public demo | Separate static deployment from the shared frontend | Ship a fictional 2027 board with local interactions and a reset button. The demo build needs no authentication, private API calls, or push permission. |
 
-Vite produces the browser build for iPhone and the demo. Electron packages the desktop build and provides the desktop window. Supabase is the source of truth for the signed-in workspace. Keep the desktop and iPhone data access shared, and give the demo a local data source so the same goal and heat-map interactions work with sample data.
+The Windows and iPhone clients send the same requests to the ASP.NET Core API. The C# service runs on a .NET host and keeps the Postgres connection string server-side. Supabase hosts the database. Keep workspace tables outside the public Data API surface and enforce access in the C# API. Give the demo a local data source so the same goal and heat-map interactions work with sample data.
+
+Postgres fits boards, goals, ordered steps, dated activity, and notes with explicit relationships. A transaction can keep goal status and its completion entry consistent. Use the Supabase SQL Editor or pgAdmin to inspect Postgres. SSMS is Microsoft's management tool for SQL Server and Azure SQL. [Supabase database overview](https://supabase.com/docs/guides/database/overview) · [SSMS overview](https://learn.microsoft.com/en-us/ssms/faq)
 
 ## Goal and progress data
 
@@ -25,6 +28,7 @@ Vite produces the browser build for iPhone and the demo. Electron packages the d
 | Step | Parent goal, order, title, and completion state |
 | Progress entry | Dated measurement, recurring check-in, or step or goal completion |
 | Monthly review | Month, selected goals, and reflection |
+| Personal note | Owner, title, body, timestamps, and optional linked goal |
 | Reminder and device subscription | The goal or step to open, reminder time and cadence, and each opted-in device's push subscription |
 
 Start with manual entries and three tracking types:
@@ -51,11 +55,6 @@ The first iPhone release will be an installable Home Screen web app. After openi
 - Store the reminder's local time and named time zone for weekly scheduling so it follows daylight-saving changes. Give each scheduled occurrence a stable identifier so repeated scheduler runs can recognize deliveries already attempted or sent.
 - Start with generic lock-screen text such as “You have a goal reminder.” Show the goal name and details inside the signed-in app.
 
-## First build sequence
+## Before scaffolding
 
-1. Use the lo-fi mockup to define the board, goal detail, and the route from a selected heat-map day back to the work completed that day.
-2. Build a local sample flow with one savings goal, one recurring workout goal, and one lifestyle project. Check that each goal has a clear next action and can show its own progress.
-3. Package a Windows build and install the private web app on an iPhone. Prove the full path with a real device: create a step on desktop, receive its reminder with the iPhone app closed, complete it on iPhone, and see the desktop heat map update.
-4. Publish the demo from the sample data and verify that visitors can complete a step and reset the board without signing in.
-
-The hosting provider and any macOS or Android release can be decided after the first Windows and iPhone test. Screen layout and visual details will follow the mockup.
+Review the React Bits component when it arrives. Vue 3 is the default if the component is optional or has a suitable Vue equivalent. Choose the .NET host and HTTPS frontend host before testing sign-in and Web Push across real devices.

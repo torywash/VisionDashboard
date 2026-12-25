@@ -15,6 +15,8 @@ The photo-led Vision Board is the working direction. These mid-fi PNGs use white
 
 Navigation placement for the two new tabs is open, especially on iPhone.
 
+Follow the [development flow](development-flow.md) to build from these mockups, starting with a saved contribution and the matching heat-map update.
+
 ## Mid-fi desktop mockups · Dark mode
 
 These three PNGs were made with the built-in image generator. The shared brief called for graphite panels, thin borders, muted green accents, and a GitHub-inspired activity grid. The calendar cells are visual samples.

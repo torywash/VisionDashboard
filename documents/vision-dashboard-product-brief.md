@@ -58,6 +58,6 @@ Publish a shareable browser demo with a fictional 2027 board and a few months of
 
 ## First usable version
 
-Start with one 2027 board, photo and text cards, optional linked goals with steps, a **This Month** panel, monthly review and year-end archive, the full-year heat map, cloud sync and offline board viewing, iPhone reminders, and the public demo. The first end-to-end experience is adding a vision card on desktop, getting a reminder on iPhone, completing the step there, and seeing the change on desktop and in Review.
+Start with one 2027 board, rearrangeable photo and text cards, optional linked goals with steps, a **This Month** panel, monthly review and year-end archive, Completed Goals, Personal Notes, the full-year heat map, cloud sync and offline board viewing, iPhone reminders, and the public demo.
 
-The desktop framework, cloud provider, and need for a future native App Store release are still open.
+The first build milestone is logging a savings contribution through the C# API and verifying the saved result in both the goal card and heat map across devices. The [development flow](development-flow.md) links the approved mockups to the build milestones. See the [stack notes](../docs/stack.md) for the architecture.
