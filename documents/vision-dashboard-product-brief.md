@@ -40,6 +40,8 @@ Example notification:
 
 ## iPhone without the Apple membership fee
 
+See the [stack notes](../docs/stack.md#iphone-app-and-goal-reminders) for the install and notification flow.
+
 **Proposed first release:** an installable desktop app and a private iPhone Home Screen web app. Open the private link once to add it to the iPhone Home Screen. From then on, open it from its icon in standalone mode, without browser tabs or an address bar. On iOS 16.4 and later, an installed Home Screen web app can receive Web Push after the user grants permission. The cloud service sends the scheduled reminders even when the app is closed. Apple Developer Program membership is unnecessary for Web Push. [WebKit's guide to iOS Web Push](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/).
 
 | Path | What it gives us |
