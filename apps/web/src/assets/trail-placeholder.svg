@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8b8b8b"/><stop offset="1" stop-color="#d2d2d2"/></linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#686868"/><stop offset="1" stop-color="#8e8e8e"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3e3e3e"/><stop offset="1" stop-color="#565656"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b2b2b"/><stop offset="1" stop-color="#141414"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v760H0z"/>
+  <path fill="url(#far)" d="M0 330 150 235l95 60 150-125 90 55 115-120 130 130 95-55 165 145 130-60 170 120 310-95v440H0z"/>
+  <path fill="#e6e6e6" d="m600 105 130 130-45 5-40-45-30 50-35-60-55 25zM395 170l90 55-50 15-35-30-55 30-40 5zM825 180l105 92-60-10-30-35-45 15-65-5z"/>
+  <path fill="url(#mid)" d="M0 455 210 380l180 85 215-95 230 95 235-150 210 105 320-110v450H0z"/>
+  <path fill="url(#near)" d="M0 660c230-70 420-15 640-65 250-57 420-190 650-225 130-20 220-65 310-110v500H0z"/>
+  <path fill="#a9a9a9" d="M930 760c30-75 175-90 205-140 25-42-60-60-35-100 22-36 100-45 120-95l14 1c-5 55-62 66-72 100-12 40 88 52 78 105-9 50-85 70-90 129z"/>
+  <g fill="#0f0f0f"><path d="m150 420 62 270H88zM270 480l48 205h-96zM55 510l42 185H13zM395 540l34 140h-68zM1440 70l105 430h-210zM1555 20l110 460h-220zM1325 250l55 215h-110z"/></g>
+</svg>

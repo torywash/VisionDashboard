@@ -16,7 +16,7 @@ This repository contains product documentation, prototypes, and the initial app 
 | `apps/api/Data` | EF Core context and migrations |
 | `apps/api/Services` | Application logic |
 
-Both apps are currently the stock templates. The API folders are empty placeholders.
+The frontend shows the board with in-memory sample data, which resets on reload. The API is still the stock template with empty placeholder folders.
 
 ## Run locally
 
@@ -27,6 +27,14 @@ Frontend, at `http://localhost:5173`:
 ```powershell
 npm --prefix apps/web install
 npm --prefix apps/web run dev
+```
+
+Frontend checks:
+
+```powershell
+npm --prefix apps/web test
+npm --prefix apps/web run lint
+npm --prefix apps/web run build
 ```
 
 API, at `http://localhost:5039`:
